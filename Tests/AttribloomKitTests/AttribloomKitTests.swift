@@ -76,6 +76,15 @@ final class AttribloomKitTests: XCTestCase {
         XCTAssertNil(body["refCode"])
     }
 
+    func testBindNormalizesAHandoffURLBeforeSendingIt() async throws {
+        stub(status: 200, json: "{\"appAccountToken\":\"\(token.uuidString)\"}")
+        _ = try await client().bind(
+            signedClickId: " \nhttps://attribloom.com/c/click-id.signed-token/?source=paste#ref "
+        )
+        let body = try jsonBody(XCTUnwrap(StubURLProtocol.requests.first))
+        XCTAssertEqual(body["signedClickId"] as? String, "click-id.signed-token")
+    }
+
     func testBindWithoutReferralFailsBeforeRequest() async {
         do {
             _ = try await client().bind()

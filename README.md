@@ -33,6 +33,8 @@ func purchase(_ product: Product, attributionPermitted: Bool) async throws -> Pr
 
 `opaqueLocalAccountID` is your app's stable local account key. Recreate the facade when accounts change. For recovery after installation, offer user-initiated paste or referral-code entry. If consent required for tracking is denied or withdrawn, do not resolve referrals or attach a stored attribution token; purchase with no attribution options. Entitlement restoration must work independently of referral lookup.
 
+For an App Store handoff on iOS 15 or later, call `await ClickHandoff.readClipboardOnce()` after applicable permission checks on the first referral launch. It checks for a probable web URL before attempting one clipboard read per install. A user-initiated paste action can pass `allowLegacyPaste: true`; that always reads, so it also recovers a bare token. Pass the result to `resolveToken(signedClickId:)`. You can also pass a full Attribloom `https://attribloom.com/c/…` handoff URL or offer referral-code entry. Use an account-scoped store as shown below.
+
 ## RevenueCat apps
 
 RevenueCat's SDK sets StoreKit's `appAccountToken` from its own App User ID when that ID is a UUID, so the Attribloom token cannot ride on a RevenueCat purchase. Send it as a customer attribute before the first purchase, then connect RevenueCat under Integrations in Attribloom:
@@ -64,4 +66,4 @@ Use an opaque app account key, never an email address. Switch to a new facade wh
 
 The built-in stores preserve `BindResult`, including offer codes; `await attribution.binding()` returns that context. Existing custom token-only stores remain compatible through protocol defaults but must implement `loadBinding`/`saveBinding` to persist offers.
 
-Deferred IP attribution is retired. Use an explicit referral link, code field, or a user-initiated paste action. Do not inspect the clipboard at launch. Catch attribution errors and let StoreKit purchases and entitlement restoration proceed independently. The SDK does not request ATT consent or claim an exemption: review your actual cross-company measurement data flow against [Apple's privacy requirements](https://developer.apple.com/app-store/user-privacy-and-data-use/), obtain applicable permission before binding, and disclose the integration accurately.
+Deferred IP attribution is retired. Catch attribution errors and let StoreKit purchases and entitlement restoration proceed independently. The SDK does not request ATT consent or claim an exemption: review your actual cross-company measurement data flow against [Apple's privacy requirements](https://developer.apple.com/app-store/user-privacy-and-data-use/), obtain applicable permission before binding, and disclose the integration accurately.

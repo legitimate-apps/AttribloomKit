@@ -73,7 +73,9 @@ public actor AttribloomClient {
         }
 
         var body: [String: String] = [:]
-        if let signedClickId { body["signedClickId"] = signedClickId }
+        if let signedClickId {
+            body["signedClickId"] = ClickHandoff.parse(signedClickId) ?? signedClickId
+        }
         if let refCode { body["refCode"] = refCode }
         return try await request(path: "/v1/app-store/bind", body: body, isDeferred: false)
     }

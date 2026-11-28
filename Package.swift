@@ -16,6 +16,7 @@ let package = Package(
     targets: [
         .target(
             name: "AttribloomKit",
+            resources: [.copy("PrivacyInfo.xcprivacy")],
             swiftSettings: [
                 .swiftLanguageMode(.v6),
             ]
