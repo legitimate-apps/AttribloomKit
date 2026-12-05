@@ -1,12 +1,33 @@
 # AttribloomKit
 
+iOS affiliate tracking SDK for Swift and StoreKit 2. Attribute App Store purchases and subscriptions to the affiliate who referred them.
+
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 AttribloomKit binds a referral to an Attribloom-issued StoreKit 2 `appAccountToken`, stores it locally, and supplies it to purchases. It has no third-party dependencies, fingerprinting, IDFA use, or secrets.
 
+## Install
+
+In Xcode: **File > Add Package Dependencies…**, enter `https://github.com/legitimate-apps/AttribloomKit.git`, and add the `AttribloomKit` library to your app target.
+
+In `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/legitimate-apps/AttribloomKit.git", from: "0.3.0"),
+],
+targets: [
+    .target(name: "YourApp", dependencies: [
+        .product(name: "AttribloomKit", package: "AttribloomKit"),
+    ]),
+]
+```
+
+Requires iOS 15, macOS 12, tvOS 15, watchOS 8 or visionOS 1, and Swift 6. Full integration guide: [attribloom.com/guides/ios](https://attribloom.com/guides/ios).
+
 ## Get started
 
-Add `AttribloomKit` to your Swift package or Xcode project. Create one facade for the signed-in app account. Resolve an explicit referral in a separate action after the permissions required for your integration are satisfied:
+Create one facade for the signed-in app account. Resolve an explicit referral in a separate action after the permissions required for your integration are satisfied:
 
 ```swift
 import AttribloomKit
